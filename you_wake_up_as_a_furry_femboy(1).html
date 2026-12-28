@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Wake Up as a Furry Femboy</title>
+<style>
+:root{--bg:#160d27;--panel:#29183f;--purple:#c084fc;--pink:#f0abfc;--text:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#392052,var(--bg) 65%);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh;padding:18px}
+main{max-width:850px;margin:auto}.top{text-align:center;margin:8px 0 18px}.top h1{color:var(--pink);margin:0;font-size:clamp(1.7rem,5vw,2.7rem)}.top p{color:#dbc9ef;margin:7px}
+.layout{display:grid;grid-template-columns:1.3fr .9fr;gap:14px}.card{background:#241637;border:1px solid #68458b;border-radius:18px;padding:16px;box-shadow:0 12px 35px #08041066}
+.room{height:360px;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(#4b3265 0 65%,#694c78 65%);border:2px solid #8d68a8}
+.window{position:absolute;left:8%;top:9%;width:28%;height:34%;background:linear-gradient(#a9c9f8,#e7c4ff);border:8px solid #8b5caf;border-radius:8px;box-shadow:inset 0 0 0 3px #e9d5ff}
+.window:before{content:"";position:absolute;left:49%;height:100%;width:5px;background:#8b5caf}.window:after{content:"";position:absolute;top:48%;width:100%;height:5px;background:#8b5caf}
+.bed{position:absolute;right:7%;bottom:14%;width:45%;height:25%;background:#9872c1;border:7px solid #d4b5f4;border-radius:15px 15px 5px 5px}
+.bed:before{content:"";position:absolute;left:8%;top:-30%;width:38%;height:35%;background:#f0d8ff;border-radius:9px}
+.rug{position:absolute;left:15%;bottom:5%;width:48%;height:15%;background:#9a68b5;border-radius:50%;opacity:.8}
+.avatar{position:absolute;left:43%;bottom:16%;width:90px;height:150px;transform:translateX(-50%);cursor:pointer;filter:drop-shadow(0 5px 4px #20112c)}
+.head{position:absolute;top:0;left:15px;width:62px;height:60px;border-radius:48% 48% 45% 45%;background:#e9c4d9;border:3px solid #422c55}
+.ear{position:absolute;top:-24px;width:27px;height:42px;background:#c78acb;border:3px solid #422c55;clip-path:polygon(50% 0,100% 100%,0 100%)}.ear.left{left:8px;transform:rotate(-15deg)}.ear.right{right:8px;transform:rotate(15deg)}
+.eye{position:absolute;top:25px;width:7px;height:10px;background:#382341;border-radius:50%}.eye.left{left:16px}.eye.right{right:16px}
+.bodychar{position:absolute;top:57px;left:20px;width:52px;height:70px;background:#b58add;border:3px solid #422c55;border-radius:18px 18px 12px 12px}
+.tail{position:absolute;left:63px;top:95px;width:44px;height:18px;border:8px solid #e9c4d9;border-left:0;border-bottom:0;border-radius:0 30px 0 0;transform:rotate(20deg)}
+.legs{position:absolute;top:118px;left:25px;width:45px;height:31px;border-left:12px solid #e9c4d9;border-right:12px solid #e9c4d9}
+.hotspot{position:absolute;border:2px dashed #f2d5ff;background:#3b2457cc;color:white;padding:7px 10px;border-radius:10px;font-weight:700;cursor:pointer}.hotspot:hover{background:#75449a}.mirror{left:4%;bottom:12%}.door{right:3%;top:38%}.wardrobe{right:5%;top:8%}
+button{border:0;border-radius:11px;padding:11px 14px;background:#9b5bd1;color:white;font-weight:750;cursor:pointer;margin:4px 3px 4px 0}button:hover{background:#b77be7}button.secondary{background:#49335e;border:1px solid #8d68a8}
+h2{margin:0 0 10px;color:#e8c8ff;font-size:1.2rem}.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #523b69}.log{min-height:90px;color:#e5d6f3;line-height:1.45}.small{font-size:.88rem;color:#cbb8df}.progress{height:10px;background:#49335e;border-radius:99px;overflow:hidden;margin:7px 0 12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#a855f7,#f0abfc)}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.room{height:330px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><h1>You Wake Up as a Furry Femboy</h1><p>A cozy little adventure • Roadblocker Games</p></header>
+<div class="layout">
+<section class="card">
+  <div class="room" aria-label="A cozy purple bedroom">
+    <div class="window"></div><div class="rug"></div><div class="bed"></div>
+    <div class="avatar" id="avatar" title="Your character"><div class="ear left"></div><div class="ear right"></div><div class="head"><i class="eye left"></i><i class="eye right"></i></div><div class="bodychar"></div><div class="tail"></div><div class="legs"></div></div>
+    <button class="hotspot mirror" onclick="interact('mirror')">Mirror</button>
+    <button class="hotspot door" onclick="interact('door')">Door</button>
+    <button class="hotspot wardrobe" onclick="interact('wardrobe')">Wardrobe</button>
+  </div>
+  <p class="small">Tap the objects in your room to explore. Your progress saves automatically on this device.</p>
+</section>
+<aside class="card">
+  <h2>Morning Quest</h2>
+  <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+  <div class="stat"><span>XP</span><strong id="xp">0 / 30</strong></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="stat"><span>Tokens</span><strong id="tokens">0</strong></div>
+  <h2 style="margin-top:16px">Quest list</h2>
+  <div id="quests" class="small">□ Look in the mirror<br>□ Check the wardrobe<br>□ Try the bedroom door</div>
+  <h2 style="margin-top:16px">What's happening?</h2>
+  <p class="log" id="log" aria-live="polite">You wake up in a cozy purple bedroom. Sunlight shines through the window. Better take a look around!</p>
+  <button onclick="saveGame()">Save</button><button class="secondary" onclick="resetGame()">Restart</button>
+</aside>
+</div>
+</main>
+<script>
+const defaults={xp:0,tokens:0,seen:{mirror:false,wardrobe:false,door:false},level:1};
+let state;
+try{state={...defaults,...JSON.parse(localStorage.getItem('roadblocker_furry_game')||'{}')};state.seen={...defaults.seen,...(state.seen||{})}}catch(e){state={...defaults,seen:{...defaults.seen}}}
+function saveGame(){localStorage.setItem('roadblocker_furry_game',JSON.stringify(state));say('Progress saved!');}
+function say(t){document.getElementById('log').textContent=t;render()}
+function interact(which){
+ if(state.seen[which]){const repeat={mirror:'You check your reflection again. Your new adventure is just getting started.',wardrobe:'Your wardrobe is ready whenever you want to change your look.',door:'The hallway is waiting outside. This demo ends here for now!'};say(repeat[which]);return}
+ state.seen[which]=true;state.xp+=10;state.tokens+=2;
+ const messages={
+ mirror:'You look in the mirror. Yep — this is really your new life! You gain 10 XP and 2 tokens.',
+ wardrobe:'You open the wardrobe and find a few colorful outfits. Outfit customization is coming in a future update! You gain 10 XP and 2 tokens.',
+ door:'You open the bedroom door and peek into the sunny hallway. There is a whole world to explore beyond this room! You gain 10 XP and 2 tokens.'
+ };
+ if(state.xp>=30)state.level=2;
+ localStorage.setItem('roadblocker_furry_game',JSON.stringify(state));say(messages[which]);
+}
+function render(){
+ document.getElementById('xp').textContent=(state.xp%30)+' / 30';
+ document.getElementById('level').textContent=state.level;
+ document.getElementById('tokens').textContent=state.tokens;
+ document.getElementById('bar').style.width=((state.xp%30)/30*100)+'%';
+ const names={mirror:'Look in the mirror',wardrobe:'Check the wardrobe',door:'Try the bedroom door'};
+ document.getElementById('quests').innerHTML=Object.keys(names).map(k=>(state.seen[k]?'✓ ':'□ ')+names[k]).join('<br>');
+}
+function resetGame(){if(confirm('Restart your adventure? This clears this device’s saved progress.')){localStorage.removeItem('roadblocker_furry_game');state={...defaults,seen:{...defaults.seen}};say('A fresh start! You wake up in your cozy purple bedroom.');}}
+render();
+</script>
+</body>
+</html>
